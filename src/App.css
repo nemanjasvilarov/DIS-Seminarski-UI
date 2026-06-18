@@ -1,0 +1,517 @@
+/* --- KONTEJNERI --- */
+.kosmos-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.kosmos-container.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- GLAVNO ZAGLAVLJE TERMINALA --- */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 3px double var(--me-border);
+  padding-bottom: 20px;
+  position: relative;
+}
+
+.main-header h1 {
+  font-size: 2rem;
+  margin: 0;
+  color: var(--me-orange);
+  text-shadow: 0 0 10px rgba(255, 106, 0, 0.3);
+}
+
+.tag-ts {
+  background: transparent;
+  color: var(--me-cyan);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border: 1px solid var(--me-cyan);
+  vertical-align: middle;
+  margin-left: 10px;
+  text-shadow: 0 0 5px var(--me-cyan);
+}
+
+/* --- GRID RASPORED --- */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 30px;
+  align-items: start; /* Održava stabilnost kolona na vrhu */
+}
+
+@media (max-width: 1000px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- STRUKTURA SEKCIJA (OKVIRI NORMANDIJE) --- */
+.sekcija {
+  background: var(--me-bg-panel);
+  border-left: 4px solid var(--me-orange);
+  border-top: 1px solid var(--me-border);
+  border-right: 1px solid var(--me-border);
+  border-bottom: 1px solid var(--me-border);
+  border-radius: 0px;
+  padding: 25px;
+  box-shadow:
+    inset 0 0 20px rgba(0, 0, 0, 0.6),
+    0 5px 15px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--me-border);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--me-cyan);
+}
+
+/* --- HUD STATISTIKA --- */
+.krediti {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  color: var(--me-orange);
+  background: rgba(255, 106, 0, 0.05);
+  padding: 10px;
+  border: 1px dashed rgba(255, 106, 0, 0.3);
+  text-align: center;
+  text-transform: uppercase;
+  margin: 20px 0;
+}
+
+/* --- ELEMENTI I LISTE --- */
+.lista-brodova {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.stavka-broda {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--me-bg-element);
+  padding: 15px;
+  margin-bottom: 12px;
+  border: 1px solid var(--me-border);
+  transition: border-color 0.2s ease;
+}
+
+.stavka-broda:hover {
+  border-color: var(--me-cyan);
+}
+
+.stavka-broda strong {
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+
+.stavka-broda small {
+  color: var(--me-text);
+  font-family: var(--mono);
+}
+
+/* --- POPRAVLJENE KONTROLE ZA KUPOVINU BRODOVA --- */
+.kupovina-kontrole {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.kupovina-kontrole select {
+  flex: 1;
+}
+
+.kupovina-kontrole .btn-kupi {
+  width: auto;
+  white-space: nowrap;
+}
+
+/* --- FUTURISTIČKI DUGMIĆI --- */
+button {
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  border-radius: 0px !important;
+}
+
+.btn-kupi {
+  background: transparent;
+  color: var(--me-orange);
+  border: 2px solid var(--me-orange);
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.btn-kupi:hover:not(:disabled) {
+  background: var(--me-orange);
+  color: #000;
+  box-shadow: 0 0 15px rgba(255, 106, 0, 0.4);
+}
+
+.btn-obrisi {
+  background: transparent;
+  color: var(--me-danger);
+  border: 1px solid var(--me-danger);
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-obrisi:hover:not(:disabled) {
+  background: var(--me-danger);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(224, 36, 36, 0.4);
+}
+
+.btn-rudari {
+  background: transparent;
+  color: var(--me-cyan);
+  border: 1px solid var(--me-cyan);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.btn-rudari:hover:not(:disabled) {
+  background: var(--me-cyan);
+  color: #000;
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.5);
+}
+
+.btn-supernova {
+  background: rgba(224, 36, 36, 0.1);
+  color: var(--me-danger);
+  border: 1px solid var(--me-danger);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.btn-supernova:hover:not(:disabled) {
+  background: var(--me-danger);
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.2 !important;
+  border-color: var(--me-border) !important;
+  color: var(--me-text) !important;
+  background: transparent !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+/* --- STRUCTURA FORMI (GENERALNE GRUPE) --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--me-cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+/* --- FORME I INPUT POLJA INTERFEJSA --- */
+.kupovina-kontrole select,
+.form-group input,
+.rudarenje-podesavanje input {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--me-bg-dark) !important;
+  border: 1px solid var(--me-border) !important;
+  color: #ffffff !important;
+  border-radius: 0px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  font-family: var(--mono);
+}
+
+.kupovina-kontrole select:focus,
+.form-group input:focus {
+  border-color: var(--me-cyan) !important;
+  outline: none;
+  box-shadow: 0 0 8px rgba(0, 210, 255, 0.3);
+}
+
+.rudarenje-podesavanje {
+  background: var(--me-bg-element);
+  padding: 15px;
+  border: 1px solid var(--me-border);
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.rudarenje-podesavanje input {
+  width: 90px;
+  text-align: center;
+  padding: 6px;
+}
+
+/* --- MAPA UNIVERZUMA I KARTICE --- */
+.univerzum-kartica {
+  background: rgba(12, 18, 27, 0.8);
+  border: 1px solid var(--me-border);
+  padding: 20px;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.univerzum-zaglavlje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--me-border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.univerzum-zaglavlje h3 {
+  font-size: 1.1rem;
+  margin: 0;
+  color: #fff;
+}
+
+/* --- TABELA (GALAXY MAP SCANNER) --- */
+.tabela-asteroidi {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-asteroidi th {
+  padding: 12px 10px;
+  border-bottom: 2px solid var(--me-border);
+  color: var(--me-cyan);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tabela-asteroidi td {
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(32, 51, 70, 0.5);
+  font-size: 0.9rem;
+  color: var(--me-text);
+}
+
+/* --- ELEMENTALNE RUDE --- */
+.ruda {
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  font-weight: bold;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+}
+.ruda.gvozdje {
+  background: rgba(150, 150, 150, 0.1);
+  color: #a0a0a0;
+  border-color: #a0a0a0;
+}
+.ruda.zlato {
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffd700;
+  border-color: #ffd700;
+}
+.ruda.platina {
+  background: rgba(0, 210, 255, 0.1);
+  color: var(--me-cyan);
+  border-color: var(--me-cyan);
+}
+/* Dodatna klasa za fallback ukoliko je naziv malim ili velikim slovima u bazi */
+.ruda.platinijum {
+  background: rgba(0, 210, 255, 0.1);
+  color: var(--me-cyan);
+  border-color: var(--me-cyan);
+}
+
+/* --- OBAVEŠTENJA I PROFIL BOX --- */
+.obavestenje {
+  padding: 15px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  animation: slideIn 0.2s ease;
+}
+.obavestenje.uspeh {
+  background: rgba(0, 255, 106, 0.1);
+  border: 1px solid var(--me-success);
+  color: var(--me-success);
+  text-shadow: 0 0 5px rgba(0, 255, 106, 0.3);
+}
+.obavestenje.greska {
+  background: rgba(224, 36, 36, 0.1);
+  border: 1px solid var(--me-danger);
+  color: var(--me-danger);
+}
+
+.izmena-profila-box {
+  background: var(--me-bg-element);
+  border: 1px solid var(--me-border);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.izmena-profila-box h3 {
+  margin-top: 0;
+  font-size: 0.9rem;
+  color: var(--me-cyan);
+}
+
+.kreiranje-univerzuma-box {
+  border-left: 3px solid var(--me-cyan);
+}
+
+/* --- KRITIČNA POPRAVKA ZA AUTH (LOGIN / REGISTRACIJU) --- */
+.auth-card {
+  background: #0c121b !important; /* Izolovan tamni panel šasije */
+  border-top: 4px solid var(--me-orange) !important;
+  border-left: 1px solid var(--me-border) !important;
+  border-right: 1px solid var(--me-border) !important;
+  border-bottom: 1px solid var(--me-border) !important;
+  padding: 40px !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9) !important;
+  box-sizing: border-box;
+}
+
+.auth-card h2 {
+  font-size: 1.4rem !important;
+  text-align: center !important;
+  margin-bottom: 30px !important;
+  color: var(--me-orange) !important;
+  text-shadow: 0 0 10px rgba(255, 106, 0, 0.2) !important;
+}
+
+/* Osiguravanje vidljivosti labela na Login ekranu */
+.auth-card .form-group label {
+  color: var(--me-cyan) !important;
+  text-transform: uppercase !important;
+  font-weight: bold !important;
+  font-size: 0.8rem !important;
+}
+
+/* Osiguravanje vidljivosti input polja na Login ekranu */
+.auth-card .form-group input {
+  background-color: #141d2a !important;
+  border: 1px solid var(--me-border) !important;
+  color: #ffffff !important;
+  font-family: var(--mono) !important;
+}
+
+.auth-card .form-group input:focus {
+  border-color: var(--me-orange) !important;
+  box-shadow: 0 0 10px rgba(255, 106, 0, 0.4) !important;
+}
+
+.toggle-auth {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--me-cyan);
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.toggle-auth:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* --- DODATNE FUNKCIONALNE KLASE --- */
+.row-layout {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 10px;
+}
+.row-layout input {
+  flex: 1;
+}
+
+.iscrpljeno-tag {
+  color: var(--me-danger);
+  border: 1px solid var(--me-danger);
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  margin-left: 10px;
+  font-family: var(--mono);
+}
+
+.pulsing {
+  animation: mePulse 2s infinite ease-in-out;
+  color: var(--me-cyan);
+  font-family: var(--mono);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.btn-rudari.small {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+@keyframes mePulse {
+  0% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 8px var(--me-cyan);
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

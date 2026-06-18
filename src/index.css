@@ -1,0 +1,62 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  --me-orange: #ff6a00;
+  --me-orange-bright: #ff9100;
+  --me-cyan: #00d2ff;
+  --me-bg-dark: #06090e;
+  --me-bg-panel: #0c121b;
+  --me-bg-element: #141d2a;
+  --me-border: #203346;
+  --me-border-active: #ff6a00;
+  --me-text: #adc2d6;
+  --me-text-header: #ffffff;
+  --me-danger: #e02424;
+  --me-success: #00ff6a;
+
+  font-size: 16px;
+  background-color: var(--me-bg-dark);
+  color: var(--me-text);
+  font-family: "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(
+    circle at center,
+    #0f1926 0%,
+    var(--me-bg-dark) 100%
+  );
+  background-attachment: fixed;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--me-text-header);
+  margin-top: 0;
+}
+
+code {
+  font-family: monospace;
+  background: rgba(0, 210, 255, 0.1);
+  color: var(--me-cyan);
+  padding: 2px 6px;
+  border: 1px solid rgba(0, 210, 255, 0.2);
+}
